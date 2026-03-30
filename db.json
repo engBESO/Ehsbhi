@@ -1,0 +1,132 @@
+{
+  "users": {
+    "abosobhyp@gmail.com": {
+      "salary": 15000,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "العامة",
+        "خضار"
+      ],
+      "dailyExpenses": [],
+      "archive": [
+        {
+          "date": "Sat Mar 28 2026",
+          "expenses": [
+            [
+              "طماطم",
+              105,
+              "01:33:30",
+              "عرفه",
+              "كيلو"
+            ]
+          ]
+        }
+      ],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0,
+      "pin": "0125"
+    },
+    "حسام رجب": {
+      "salary": 10,
+      "salaryPeriod": "daily",
+      "language": "ar",
+      "categories": [
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0
+    },
+    "test@test.com": {
+      "salary": 10000,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "غذاء",
+        "مواصلات",
+        "ترفيه",
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0
+    },
+    "hossamragab2@gmail.co,m": {
+      "salary": 6000,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "غذاء",
+        "مواصلات",
+        "ترفيه",
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0.05
+    },
+    "auth@test.com": {
+      "salary": 5000,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "غذاء",
+        "مواصلات",
+        "ترفيه",
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0
+    },
+    "fake@user.com": {
+      "salary": 0,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "غذاء",
+        "مواصلات",
+        "ترفيه",
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0
+    },
+    "recover@test.com": {
+      "salary": 5000,
+      "salaryPeriod": "monthly",
+      "language": "ar",
+      "categories": [
+        "غذاء",
+        "مواصلات",
+        "ترفيه",
+        "بيت"
+      ],
+      "dailyExpenses": [],
+      "archive": [],
+      "debts": [],
+      "savingsBalance": 0,
+      "allowanceRemaining": 0,
+      "autoSavingsPercent": 0
+    }
+  }
+}

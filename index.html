@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ehsebha | احسبها</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="shortcut icon" href="icon.png" type="image/png">
+    <meta name="description" content="Ehsebha - Your premium financial assistant for tracking expenses, debts, and savings.">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Auth View -->
+        <section id="auth-view" class="view hidden">
+            <div class="auth-flex">
+                <div class="auth-header-anim">
+                    <img src="icon.png" alt="Ehsebha Logo" class="auth-logo">
+                    <h1 class="logo-text-large">احسبها</h1>
+                    <p class="label fade-in" data-i18n="welcome">مرحباً بك</p>
+                </div>
+                <div class="auth-box slide-up-anim">
+                    <input type="email" id="email" placeholder="email" class="input-minimal" data-i18n-placeholder="email">
+                    <input type="password" id="password" placeholder="password" class="input-minimal" data-i18n-placeholder="password">
+                    <button id="login-btn" class="btn-text" data-i18n="login">دخول</button>
+                    <button id="signup-btn" class="btn-text secondary" data-i18n="signup">حساب جديد</button>
+                    <p class="label-small clickable" id="forgot-password-link" style="margin-top:15px; text-decoration:underline; cursor:pointer;" data-i18n="forgot_password">نسيت كلمة السر؟</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recovery View -->
+        <section id="reset-view" class="view hidden">
+            <div class="auth-flex">
+                <div class="auth-box slide-up-anim">
+                    <h2 class="label" style="font-size:1.5rem; margin-bottom:20px;" data-i18n="reset_title">استعادة الحساب</h2>
+                    <input type="email" id="reset-email" placeholder="email" class="input-minimal" data-i18n-placeholder="email">
+                    
+                    <div id="step-1-forgot">
+                        <button id="send-code-btn" class="btn-text" data-i18n="send_code">إرسال الكود</button>
+                    </div>
+
+                    <div id="step-2-reset" class="hidden">
+                        <input type="text" id="reset-code" placeholder="Code" class="input-minimal" maxlength="4">
+                        <input type="password" id="reset-new-password" placeholder="New Password" class="input-minimal" data-i18n-placeholder="password">
+                        <button id="confirm-reset-btn" class="btn-text" data-i18n="save">تغيير وفتح</button>
+                    </div>
+
+                    <button id="back-to-login" class="btn-text-small" style="margin-top:20px;" data-i18n="back">رجوع</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Onboarding View -->
+        <section id="onboarding-view" class="view hidden">
+            <div class="onboarding-box">
+                <h1 class="text-large" data-i18n="setup">إعداد الحساب</h1>
+                <p class="label" style="margin-bottom: 20px;" data-i18n="onboarding_msg">لنبدأ بتحديد ميزانيتك</p>
+                <input type="number" id="init-salary-input" placeholder="0.00" class="input-minimal" data-i18n-placeholder="salary_placeholder">
+                
+                <label class="label" data-i18n="salary_period">دورة الراتب</label>
+                <select id="init-salary-period" class="input-minimal">
+                    <option value="daily" data-i18n="daily">يومي</option>
+                    <option value="weekly" data-i18n="weekly">أسبوعي</option>
+                    <option value="monthly" data-i18n="monthly" selected>شهري</option>
+                    <option value="yearly" data-i18n="yearly">سنوي</option>
+                </select>
+
+                <button id="finish-onboarding-btn" class="btn-text" data-i18n="start">ابدأ الآن</button>
+            </div>
+        </section>
+
+        <!-- Dashboard View (Tab 1) -->
+        <section id="dashboard-view" class="view">
+            <header class="main-header">
+                <div class="brand-box">
+                    <img src="icon.png" alt="Logo" class="header-logo">
+                    <h1 class="logo-text">احسبها</h1>
+                </div>
+                <button id="logout-btn" class="btn-text-nav" data-i18n="logout">خروج</button>
+            </header>
+
+            <div class="hero-balance">
+                <span class="label" data-i18n="remaining">المتبقي حالياً</span>
+                <span id="current-balance" class="balance-value">0.00</span>
+                <div class="progress-container">
+                    <div id="balance-progress" class="progress-bar"></div>
+                </div>
+                <div id="period-status" class="period-ticker">-- --</div>
+            </div>
+
+            <main class="expense-section">
+                <div id="daily-expenses-list" class="expense-list">
+                    <!-- Items -->
+                </div>
+                
+                <div class="add-expense-card">
+                    <div class="input-row">
+                        <input type="text" id="expense-name" placeholder="item" class="input-minimal-inline" data-i18n-placeholder="item">
+                        <input type="number" id="expense-price" placeholder="price" class="input-minimal-inline" data-i18n-placeholder="price">
+                    </div>
+                    <div class="input-row">
+                        <select id="expense-category" class="input-minimal-inline" style="flex: 2;">
+                            <!-- Categories -->
+                        </select>
+                        <button id="add-expense-btn" class="btn-text-sq" data-i18n="add">إضافة</button>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- Ledger View (Tab 2) -->
+        <section id="archive-view" class="view hidden">
+            <header class="main-header">
+                <div class="brand-box">
+                    <img src="icon.png" alt="Logo" class="header-logo">
+                    <h1 class="logo-text">احسبها</h1>
+                </div>
+                <div class="view-title-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sub-text);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <h1 class="view-title-inline" data-i18n="ledger">السجل المالي</h1>
+                </div>
+            </header>
+            <div id="archived-data" class="archived-list">
+                <!-- Archived days -->
+            </div>
+        </section>
+
+        <!-- Debt Tracker View (Tab 3) -->
+        <section id="debts-view" class="view hidden">
+            <header class="main-header">
+                <div class="brand-box">
+                    <img src="icon.png" alt="Logo" class="header-logo">
+                    <h1 class="logo-text">احسبها</h1>
+                </div>
+                <div class="view-title-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sub-text);"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                    <h1 class="view-title-inline" data-i18n="debts">الديون</h1>
+                </div>
+            </header>
+            
+            <div class="debt-summary-row">
+                <div class="debt-stat owed-to-me">
+                    <span class="label" data-i18n="owed_to_me">مستحقات لي</span>
+                    <span id="total-owed-to-me" class="stat-val">0</span>
+                </div>
+                <div class="debt-stat i-owe">
+                    <span class="label" data-i18n="i_owe">مديونيات علي</span>
+                    <span id="total-i-owe" class="stat-val">0</span>
+                </div>
+            </div>
+
+            <div id="debts-list" class="expense-list" style="margin-top: 20px;">
+                <!-- Debts -->
+            </div>
+
+            <div class="add-expense-card" style="margin-top: 30px;">
+                <h3 class="label" style="margin-bottom: 10px;" data-i18n="add_debt">إضافة دين جديد</h3>
+                <div class="input-row">
+                    <input type="text" id="debt-name" placeholder="Name" class="input-minimal-inline" data-i18n-placeholder="name">
+                    <input type="number" id="debt-amount" placeholder="Amount" class="input-minimal-inline" data-i18n-placeholder="amount">
+                </div>
+                <div class="input-row">
+                    <input type="date" id="debt-date" class="input-minimal-inline" style="flex: 1.5;">
+                    <select id="debt-type" class="input-minimal-inline" style="flex: 1;">
+                        <option value="owed_to_me" data-i18n="owed_to_me">لي</option>
+                        <option value="i_owe" data-i18n="i_owe">علي</option>
+                    </select>
+                </div>
+                <input type="text" id="debt-details" placeholder="Details" class="input-minimal" style="margin-top: 10px;" data-i18n-placeholder="details">
+                <button id="add-debt-btn" class="btn-text" style="margin-top: 10px;" data-i18n="add">إضافة</button>
+            </div>
+        </section>
+
+        <!-- Savings / Hassala View (Tab 4) -->
+        <section id="savings-view" class="view hidden">
+            <header class="main-header">
+                <div class="brand-box">
+                    <img src="icon.png" alt="Logo" class="header-logo">
+                    <h1 class="logo-text">احسبها</h1>
+                </div>
+                <div class="view-title-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sub-text);"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2 .5-1.1 1-2.1 1-3.5 0-1-.5-1.5-1.5-1.5Z"></path><path d="m9 11 .01 0"></path><path d="m15 11 .01 0"></path><path d="M8 15h8"></path></svg>
+                    <h1 class="view-title-inline" data-i18n="hassala">الحصالة</h1>
+                </div>
+            </header>
+
+            <div class="savings-hero">
+                <div class="piggy-bank-circle">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #FFD700;"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2 .5-1.1 1-2.1 1-3.5 0-1-.5-1.5-1.5-1.5Z"></path><path d="m9 11 .01 0"></path><path d="m15 11 .01 0"></path><path d="M8 15h8"></path></svg>
+                    <span id="savings-balance" class="balance-value">0</span>
+                    <span class="label" data-i18n="total_savings">إجمالي المدخرات</span>
+                </div>
+            </div>
+
+            <div class="debt-summary-row" style="margin-top: 20px;">
+                <div class="debt-stat">
+                    <span class="label" data-i18n="allowance">المصروف المتاح</span>
+                    <span id="allowance-remaining" class="stat-val">0</span>
+                </div>
+            </div>
+
+            <div class="add-expense-card" style="margin-top: 30px;">
+                <h3 class="label" style="margin-bottom: 15px;" data-i18n="hassala_settings">إعدادات الحصالة</h3>
+                <div class="cat-input-group">
+                    <input type="number" id="allowance-input" placeholder="Allowance" class="input-minimal" data-i18n-placeholder="allowance">
+                    <button id="set-allowance-btn" class="btn-text-small" data-i18n="save">تحديد</button>
+                </div>
+                <div class="setting-group" style="margin-top: 15px;">
+                    <label class="label" data-i18n="auto_savings">الادخار التلقائي (من الراتب)</label>
+                    <select id="auto-savings-percent" class="input-minimal">
+                        <option value="0">0%</option>
+                        <option value="0.05">5%</option>
+                        <option value="0.10">10%</option>
+                        <option value="0.20">20%</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="add-expense-card" style="margin-top: 20px;">
+                <h3 class="label" style="margin-bottom: 10px;" data-i18n="record_spending">تسجيل صرف من المصروف</h3>
+                <div class="cat-input-group">
+                    <input type="number" id="savings-spend-amount" placeholder="Amount" class="input-minimal">
+                    <button id="add-savings-spend-btn" class="btn-text-small" data-i18n="add">خصم</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings View (Tab 5) -->
+        <section id="settings-view" class="view hidden">
+            <header class="main-header">
+                <div class="brand-box">
+                    <img src="icon.png" alt="Logo" class="header-logo">
+                    <h1 class="logo-text">احسبها</h1>
+                </div>
+                <div class="view-title-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sub-text);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <h1 class="view-title-inline" data-i18n="settings">الإعدادات</h1>
+                </div>
+            </header>
+            
+            <div class="settings-scroll">
+                <div class="setting-group">
+                    <label class="label" data-i18n="edit_salary">الراتب والدورة</label>
+                    <div class="cat-input-group">
+                        <input type="number" id="settings-salary-input" class="input-minimal">
+                        <select id="settings-salary-period" class="input-minimal">
+                            <option value="daily" data-i18n="daily">يومي</option>
+                            <option value="weekly" data-i18n="weekly">أسبوعي</option>
+                            <option value="monthly" data-i18n="monthly">شهري</option>
+                            <option value="yearly" data-i18n="yearly">سنوي</option>
+                        </select>
+                    </div>
+                    <button id="save-salary-btn" class="btn-text-small" data-i18n="save">حفظ</button>
+                </div>
+
+                <div class="setting-group">
+                    <label class="label" data-i18n="language">اللغة / Language</label>
+                    <div class="cat-input-group">
+                        <button id="lang-ar-btn" class="btn-text-small" style="flex:1;">العربية</button>
+                        <button id="lang-en-btn" class="btn-text-small" style="flex:1;">English</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <button id="theme-toggle-settings" class="btn-text-small" style="width: 100%; margin-bottom: 10px;" data-i18n="theme">المظهر</button>
+                    <button id="clear-all-data-btn" class="btn-text-small" style="width: 100%; color: #FF4444;" data-i18n="clear_all">مسح البيانات</button>
+                </div>
+
+                <div class="manage-categories">
+                    <h3 class="label" data-i18n="manage_cats">إدارة الأصناف</h3>
+                    <div class="cat-input-group">
+                        <input type="text" id="new-category-name" placeholder="name" class="input-minimal" data-i18n-placeholder="cat_name">
+                        <button id="add-category-btn" class="btn-text-small" data-i18n="add">إضافة</button>
+                    </div>
+                    <div id="category-mgmt-list" class="cat-mgmt-list"></div>
+                </div>
+                <div style="height: 100px;"></div> <!-- Spacer -->
+            </div>
+        </section>
+
+        <!-- Persistent Bottom Navigation -->
+        <nav id="bottom-nav" class="bottom-tab-bar hidden">
+            <button class="nav-tab active" id="tab-home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </button>
+            <button class="nav-tab" id="tab-ledger">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </button>
+            <button class="nav-tab" id="tab-debts">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+            </button>
+            <button class="nav-tab" id="tab-savings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2 .5-1.1 1-2.1 1-3.5 0-1-.5-1.5-1.5-1.5Z"></path><path d="m9 11 .01 0"></path><path d="m15 11 .01 0"></path><path d="M8 15h8"></path></svg>
+            </button>
+            <button class="nav-tab" id="tab-settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+        </nav>
+    </div>
+
+    <audio id="alert-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
